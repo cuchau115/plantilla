@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inicio de sesión — Frontend</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="signin-title">
+      <h1 id="signin-title" class="brand">Iniciar sesión</h1>
+      <p class="subtitle">Accede a tu cuenta de forma segura</p>
+      <form id="login-form" novalidate>
+        <div class="input-group">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" placeholder="tu@correo.com" required aria-required="true" autocomplete="username">
+          <div id="email-help" class="helper" aria-live="polite"></div>
+        </div>
+        <div class="input-group">
+          <label for="password">Contraseña</label>
+          <div style="position:relative; display:flex; gap:8px; align-items:center;">
+            <input id="password" name="password" type="password" placeholder="********" required aria-required="true" autocomplete="current-password">
+            <button type="button" id="toggle-pass" aria-label="Mostrar contraseña" title="Mostrar contraseña">Mostrar</button>
+          </div>
+          <div id="pass-help" class="helper" aria-live="polite"></div>
+        </div>
+        <div class="row">
+          <label class="checkbox"><input type="checkbox" id="remember" name="remember"> Recuérdame</label>
+          <a class="link" href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+        <div>
+          <button class="btn" type="submit">Continuar</button>
+        </div>
+      </form>
+      <div class="footer">¿No tienes cuenta? <a class="link" href="#">Regístrate</a></div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const emailHelp = document.getElementById('email-help');
+      const passHelp = document.getElementById('pass-help');
+      const toggle = document.getElementById('toggle-pass');
+      toggle.addEventListener('click', () => {
+        const isPwd = password.type === 'password';
+        password.type = isPwd ? 'text' : 'password';
+        toggle.textContent = isPwd ? 'Ocultar' : 'Mostrar';
+        toggle.setAttribute('aria-pressed', isPwd ? 'true' : 'false');
+      });
+      email.addEventListener('input', () => {
+        if (!email.validity.valid) {
+          emailHelp.textContent = 'Introduce un correo válido.';
+        } else {
+          emailHelp.textContent = '';
+        }
+      });
+      password.addEventListener('input', () => {
+        if (password.value.length > 0 && password.value.length < 6) {
+          passHelp.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        } else {
+          passHelp.textContent = '';
+        }
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let ok = true;
+        if (!email.value || !email.validity.valid) { emailHelp.textContent = 'Introduce un correo válido.'; ok = false; }
+        if (!password.value || password.value.length < 6) { passHelp.textContent = 'La contraseña debe tener al menos 6 caracteres.'; ok = false; }
+        if (!ok) return;
+        alert('Inicio de sesión simulado. (Front-end solamente)');
+        form.reset();
+        toggle.textContent = 'Mostrar';
+        password.type = 'password';
+      });
+    })();
+  </script>
+</body>
+</html>

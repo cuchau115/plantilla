@@ -1,0 +1,41 @@
+.textos_navbar {
+
+  color: rgb(0, 0, 0) !important;
+  font-size: 25px !important;
+  transition: all 0.4s ease-in-out !important;
+
+}
+
+.textos_navbar:hover {
+
+  color: grey !important;
+  text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.452);
+
+}
+
+.letras{
+    font-weight: bold;
+    font-size: 20px !important;
+}
+
+/* Mostrar el dropdown al hacer hover */
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block;
+  margin-top: 0; /* evita separación rara */
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #000000, #ff9100);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+.container {
+  margin-top: 80px; /* separa las cards del navbar */
+}
+
+.qty-input {
+  width: 35px !important;
+  text-align: center;
+}
